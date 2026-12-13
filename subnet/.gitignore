@@ -1,0 +1,4 @@
+.venv/
+.localnet/
+__pycache__/
+*.pyc

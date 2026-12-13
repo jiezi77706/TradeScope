@@ -1,0 +1,3 @@
+# 只装 bittensor（含 SDK + btcli 11.x + 钱包）。
+# 不要装 bittensor-cli：旧独立包会把 btcli 降回 9.x。
+bittensor>=11.3.0
