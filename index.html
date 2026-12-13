@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d2d32">
+<meta name="description" content="TradeScope SEA 项目设计：用一个越南洪水模拟案例，探索东南亚贸易风险的证据、传导路径与适用边界。">
+<title>TradeScope SEA · 东南亚贸易风险图谱</title>
+<style>
+:root{--paper:#f7f8f3;--ink:#102e31;--muted:#50666a;--teal:#11695d;--line:#cbd6ce;--orange:#f3a171;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}a{color:inherit;text-decoration:none}button,summary{font:inherit;color:inherit;cursor:pointer}button{touch-action:manipulation}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c36631;outline-offset:4px}.wrap{max-width:1400px;width:90%;margin:auto}.skip{position:absolute;left:1em;top:-100px;z-index:10;background:white;padding:.5rem}.skip:focus{top:1em}
+header{background:var(--paper);border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}.brand{display:inline-flex;gap:10px;align-items:center;font-size:22px;letter-spacing:-1.1px;font-weight:750;white-space:nowrap}.brand svg{width:33px;height:33px}.navlinks{display:flex;align-items:center;gap:clamp(16px,3vw,48px);font-size:14px;font-weight:580}.navlinks a:hover,.foot a:hover{text-decoration:underline;text-underline-offset:5px}.repo{border:1px solid #b1c1b9;border-radius:24px;display:inline-flex;align-items:center;gap:8px;padding:5px 14px;font:14px/1.6 var(--mono)}.repo svg{width:17px;height:17px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin-top:30px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#eff3e9}.intro{padding:clamp(30px,4.3vw,74px) clamp(22px,3.5vw,61px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.eyebrow,.micro{font:600 12px/1.45 var(--mono);letter-spacing:.13em;text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--teal)}.dash{display:inline-block;width:25px;height:2px;background:currentColor}h1{font-size:clamp(54px,6.25vw,99px);line-height:1;letter-spacing:-.076em;margin:30px 0 17px;font-weight:680}h1 span{display:block;color:var(--teal);font:italic 500 .75em/1.02 Georgia,serif;letter-spacing:-.06em}h2,h3,p,figure{margin:0}.intro h2{font-size:clamp(21px,2.1vw,34px);line-height:1.35;letter-spacing:-.04em}.intro p{color:#435e59;margin:13px 0 26px;max-width:34em}.cta{background:var(--ink);color:white;border-radius:5px;padding:11px 19px;display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:15px}.cta:hover{background:#19564e}.cta svg{width:16px;height:16px}.atlas{position:relative;isolation:isolate;overflow:hidden;min-height:460px;background:#102d34;color:#dcebe2}.map{position:absolute;width:100%;height:100%;inset:0}.map .land{fill:url(#dots);stroke:#74897d;stroke-width:.85}.map .vn{fill:url(#highlight);stroke:#b7d7a6;stroke-width:1.4}.map text{font-family:var(--mono);fill:#d9e5dc;font-size:12px;letter-spacing:.09em;paint-order:stroke;stroke:#143037;stroke-width:3px;stroke-linejoin:round}.atlas-top,.atlas-bottom{position:absolute;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;gap:15px}.atlas-top{top:16px}.atlas-bottom{bottom:14px}.mapid{background:#102f34e8;border:1px solid #5a787b;border-radius:4px;padding:5px 9px;font:12px var(--mono);letter-spacing:.12em}.atlas-bottom small{color:#b9cfc6;font:12px var(--mono);background:#102f34e8;padding:3px 6px}.compass{font:13px var(--mono);display:grid;place-items:center}.compass i{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:13px solid #dfe7d3}
+section{scroll-margin-top:18px}.case,.network,.review{padding-top:clamp(50px,6vw,90px)}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}.sectionhead h2{font-size:clamp(28px,3vw,44px);line-height:1.27;letter-spacing:-.055em;margin-top:8px}.sectionhead>p{color:var(--muted);max-width:29em;font-size:15px}.casebox{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.casebar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e8eee6;border-bottom:1px solid var(--line);padding:12px 22px}.casebar strong{font-size:16px}.casebar span,.ref{font:12px var(--mono);letter-spacing:.08em;color:var(--muted)}.casegrid{display:grid;grid-template-columns:32% 1fr}.steps{padding:18px;background:#f2f5ef;display:grid;align-content:start;gap:5px}.step{width:100%;display:flex;align-items:center;text-align:left;gap:13px;border:1px solid transparent;border-radius:5px;background:transparent;padding:13px 12px;font-size:16px}.step b{width:28px;height:28px;border:1px solid #9bab9e;border-radius:50%;display:grid;place-items:center;font:13px var(--mono);flex:none}.step[aria-pressed=true]{background:var(--ink);color:white}.step[aria-pressed=true] b{color:#b6e6ce;border-color:#80ae98}.step:hover:not([aria-pressed=true]){background:#e2ebe2}.evidence{padding:clamp(23px,3vw,42px)}.status{display:inline-flex;align-items:center;border:1px solid #9bbbb0;border-radius:30px;padding:2px 10px;font-size:13px;color:#1e6450;background:#eef6ed}.status[data-kind=conditional]{color:#825016;background:#fff2dc;border-color:#dcb689}.status[data-kind=unknown]{color:#555b6e;background:#f1f1f7;border-color:#b7b9c9}.evidence h3{font-size:clamp(22px,2.3vw,34px);letter-spacing:-.05em;margin:11px 0 5px}.evidence p{color:#405858}.facts{margin:15px 0 0}.facts div{display:grid;grid-template-columns:86px 1fr;gap:10px;border-top:1px solid var(--line);padding:8px 0}.facts dt{color:var(--muted);font-size:14px}.facts dd{margin:0;font-size:15px}
+.networkgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--teal);border-bottom:1px solid var(--line)}.networkgrid article{padding:25px 25px 29px 0}.networkgrid article+article{padding-left:25px;border-left:1px solid var(--line)}.networkgrid h3{font-size:21px;margin:8px 0}.networkgrid p,.more p{color:var(--muted)}.micro{color:var(--teal)}details{border-bottom:1px solid var(--line)}summary{font-weight:620;padding:15px 0;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:23px var(--mono);color:var(--teal)}details[open]>summary:after{content:'−'}.more p{max-width:80ch;padding:0 0 18px}
+.reviewgrid{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(24px,5vw,90px);align-items:start}.weights{border-top:2px solid var(--teal)}.wr{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:baseline}.wr strong{font-size:18px}.wr em{font:23px var(--mono);color:var(--teal)}.wr small{grid-column:1/-1;color:var(--muted);font-size:15px}.scores{background:#193d3e;color:#f2f6ea;border-radius:7px;padding:clamp(20px,2.3vw,34px)}.scores h3{font-size:21px}.choices{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.choices button{border:1px solid #759291;color:#eff8ed;background:transparent;border-radius:4px;min-width:37px;padding:5px 8px;font:15px/1.4 var(--mono)}.choices [aria-pressed=true]{background:#c0e0c6;color:#123c30}.result{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;border-top:1px solid #70918a;padding-top:17px}.result b{font:500 46px/1 var(--mono);letter-spacing:-.08em;color:#c0e0c6}.result p{font-size:15px}.breakdown{display:block;font:13px/1.6 var(--mono);color:#c1d4cd;margin-top:12px}.foot{display:flex;gap:20px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:64px;padding:23px 0 35px;font-size:14px;color:var(--muted)}
+@media(max-width:850px){.wrap{width:93%}.intro{padding:30px 24px}.atlas{min-height:400px}.sectionhead{align-items:start;flex-direction:column;gap:9px}.sectionhead>p{max-width:none}.navlinks{gap:16px}}
+@media(max-width:660px){html{scroll-padding-top:12px}.wrap{width:92%}.nav{min-height:60px;gap:10px}.navlinks{gap:12px;font-size:13px}.navlinks .repo{padding:5px}.repo span{display:none}.brand{font-size:18px;gap:5px}.brand svg{width:26px}.hero{grid-template-columns:1fr;margin-top:16px}.intro{padding:27px 23px}.intro h1{margin:18px 0 13px;font-size:62px}.intro h1 span{display:inline;margin-left:9px;font-size:.55em}.intro p{margin-bottom:17px}.atlas{min-height:0;aspect-ratio:1.45}.atlas-top{top:9px}.atlas-bottom{bottom:8px}.casegrid,.reviewgrid,.networkgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr;padding:10px}.step{padding:9px 7px;font-size:14px;gap:6px}.step b{width:23px;height:23px}.casebar{padding:10px 12px}.casebar span{font-size:12px}.networkgrid article,.networkgrid article+article{padding:18px 0;border-left:0}.networkgrid article+article{border-top:1px solid var(--line)}.foot{margin-top:45px}.facts div{grid-template-columns:72px 1fr}.foot span{font-size:13px}}
+@media(max-width:390px){.navlinks{gap:9px}.navlinks a:nth-child(3){display:none}.intro h1{font-size:52px}.casebar{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{background:radial-gradient(ellipse at 95% 10%,#e1f1e7 0,transparent 44%),radial-gradient(ellipse at 6% 60%,#dfeeea 0,transparent 43%),#f5f8f4}
+header{position:sticky;top:0;z-index:6;background:rgba(248,252,247,.9);backdrop-filter:blur(18px) saturate(125%);border-color:#b8cfc7aa}
+.navlinks a[aria-current=location]{color:#006451;text-decoration:underline;text-underline-offset:6px}.hero,.chartglass,.overviewgrid,.casebox{border:1px solid #a8c7bc99;box-shadow:0 10px 32px -22px #173c3480,inset 0 1px 0 #fff;border-radius:16px}
+.hero{background:linear-gradient(120deg,#ffffffbd,#def0e3a6);position:relative}.atlas{border:5px solid #c4d9ce;border-radius:14px;margin:7px}.heroactions,.stepcontrols,.filters,.chartbar,.decisionhead{display:flex;align-items:center;gap:12px}.textlink{font-size:15px;text-decoration:underline;text-underline-offset:5px}.overview{padding-top:clamp(48px,6vw,86px)}.overviewgrid,.rubricgrid,.reasongrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.overviewgrid{background:linear-gradient(125deg,#fff9,#e9f4ebbc);padding:clamp(20px,3vw,42px)}.overviewgrid article+article{border-left:1px solid var(--line);padding-left:22px}.overviewgrid p,.rubricgrid p{margin:9px 0 0;color:var(--muted)}.stepcontrols{border-top:1px solid var(--line);margin-top:12px;padding-top:14px;justify-content:flex-end}.stepcontrols span{margin-right:auto;font-size:13px;color:var(--muted)}.stepcontrols button,.filters button{border:1px solid #abc1b7;border-radius:8px;background:#ffffffbd;padding:6px 12px;font-size:14px}.stepcontrols button:disabled{opacity:.45;cursor:default}.chartglass{padding:clamp(12px,2.4vw,36px);background:linear-gradient(125deg,#ffffffc9,#edf6f0b8);backdrop-filter:blur(12px)}.chartbar,.decisionhead{justify-content:space-between}.chartbar h3,.decisionhead h3{font-size:clamp(20px,2.1vw,30px);line-height:1.4;letter-spacing:-.035em}.filters{gap:3px;padding:3px;border-radius:11px;border:1px solid #b8cfc3;background:#dcebe3}.filters button{border:0;background:transparent}.filters button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #173c342f;color:#115345;font-weight:650}.charthead,.minerrow{display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(3,minmax(60px,1fr)) minmax(58px,.45fr);gap:clamp(10px,2vw,30px);align-items:center;padding:10px 13px}.charthead{margin-top:18px;color:var(--muted);font-size:14px}.charthead small,.dim small{color:var(--muted);font-size:12px}.minerrow{position:relative;width:100%;border:1px solid transparent;border-top-color:#c6d8ce;border-radius:0;text-align:left;background:transparent;min-height:61px;transition:background .15s}.minerrow[hidden]{display:none}.minerrow:hover{background:#e5f1e9}.minerrow[aria-pressed=true]{background:#e0eee4;border-color:#85ae97;border-radius:7px;box-shadow:inset 3px 0 #286c58}.who{display:flex;align-items:center;gap:10px;font-size:15px}.who b{display:grid;place-items:center;width:29px;height:29px;flex:none;border:1px solid #a9c5b6;border-radius:8px;font:600 15px var(--mono)}.dim{display:grid;font:600 15px var(--mono);gap:5px}.dim i{height:6px;overflow:hidden;border-radius:6px;background:#d3e0d8}.dim em{height:100%;display:block;background:#24735d;border-radius:inherit}.dim1 em{background:#49788d}.dim2 em{background:#a86a36}.total{display:grid;font:650 20px var(--mono)}.total small{font:12px var(--sans);color:#415e50}.total .gate0{color:#844824}.chartnote{font-size:14px;color:var(--muted);margin:12px 0 20px}.decision{color:#f6fff6;background:linear-gradient(115deg,#163e3e,#24564b);border-radius:12px;padding:clamp(16px,2.3vw,32px);box-shadow:inset 0 1px #bdd9c87a}.decision .micro{color:#adcfbf}.decisiontotal{color:#b9dbca;white-space:nowrap;font-family:var(--mono)}.decisiontotal strong{font-size:clamp(32px,4vw,54px);line-height:1}.decision>p{color:#d0e6d8;margin:9px 0 15px;font-family:var(--mono);font-size:14px}.reasongrid{border-top:1px solid #729488;padding-top:16px}.reasongrid p{color:#dfede3;font-size:15px;margin:6px 0 0}.rubric{margin-top:12px}.rubricgrid{margin-bottom:12px}.rubricgrid h3{font-size:17px}
+@media(max-width:760px){.nav{flex-wrap:wrap;gap:0;padding:7px 0}.navlinks{gap:16px}.navlinks a:nth-child(3){display:inline}.overviewgrid,.rubricgrid,.reasongrid{grid-template-columns:1fr;gap:14px}.overviewgrid article+article{padding:14px 0 0;border-left:0;border-top:1px solid var(--line)}.charthead,.minerrow{grid-template-columns:minmax(72px,1.45fr) repeat(3,minmax(28px,.68fr)) minmax(34px,.58fr);gap:6px;padding:8px 5px}.charthead small,.dim small{display:none}.who{gap:5px;align-items:flex-start;font-size:13px;line-height:1.45}.who b{width:20px;height:20px;border-radius:5px;font-size:12px}.charthead{font-size:13px}.chartbar{align-items:flex-start;flex-direction:column}.chartbar h3{font-size:21px}.atlas{margin:0 5px 5px}.intro h1 span{margin-left:7px}.decisionhead{align-items:start}.total{font-size:17px}.case,.review,.network,.overview{scroll-margin-top:80px}}
+@media(max-width:500px){.nav{display:grid;gap:6px;padding:7px 0}.navlinks{justify-content:space-between;width:100%;gap:10px}.navlinks .repo{position:absolute;right:4%;top:9px}.navlinks a:nth-child(3){display:inline}.chartnote{font-size:13px}.decisiontotal{font-size:12px}.heroactions{gap:15px}.decisionhead h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.minerrow{transition:none}}
+
+body{background-attachment:fixed}
+.mapid,.atlas-bottom small{background:rgba(16,47,52,.68);backdrop-filter:blur(10px)}
+.casebox{background:linear-gradient(120deg,#ffffffcf,#f4faf7b0)}
+.casebar{background:linear-gradient(110deg,#e3eee6cc,#f2faf4a6)}.steps{background:#e7f0e885}
+.decision{scroll-margin-top:86px}.backchart{display:none}
+@media(max-width:760px){.backchart{display:inline-flex;border:1px solid #93b2a4;border-radius:7px;background:#ffffff0e;color:#eff8f1;margin-top:15px;padding:6px 12px;font-size:14px}}
+@media(max-width:500px){.nav{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap nav"><a href="#main" class="brand" aria-label="TradeScope 首页"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#173f3c"/><g fill="none" stroke="#c1e4c8" stroke-width="2"><circle cx="18" cy="18" r="9"/><path d="M18 4v8m0 12v8M4 18h8m12 0h8"/></g><circle cx="18" cy="18" r="3" fill="#f3a171"/></svg>TradeScope</a><nav class="navlinks" aria-label="主要导航"><a href="#overview">项目介绍</a><a href="#case">案例推演</a><a href="#network">网络机制</a><a href="#review">验证评分</a><a class="repo" href="https://github.com/jiezi77706/TradeScope" aria-label="GitHub 项目仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8v8m12-7c0 6-7 4-12 8"/></svg><span>GitHub</span></a></nav></div></header>
+<main class="wrap" id="main">
+<section class="hero" aria-labelledby="title"><div class="intro"><div class="eyebrow"><i class="dash"></i> Bittensor · Subnet design</div><h1 id="title">TradeScope<span>SEA</span></h1><h2>东南亚贸易风险图谱</h2><p>一个基于 Bittensor 的去中心化贸易风险情报网络。它把东南亚的自然灾害、地缘政治与监管变化，连到具体的商品、口岸和运输路线，让每段影响都有证据可查。</p><div class="heroactions"><a class="cta" href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 3v16m6-14v16"/></svg>了解项目</a><a class="textlink" href="#case">查看洪水案例</a></div></div>
+<figure class="atlas" aria-label="东南亚区域地图，高亮越南，圆环标记案例所在国家"><svg class="map" viewBox="0 0 605 530" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="sea" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#45666b" stroke-width=".7"/></pattern><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#294740"/><circle cx="2.5" cy="2.5" r="1.15" fill="#758c78"/></pattern><pattern id="highlight" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#698d73"/><circle cx="2" cy="2" r="1" fill="#d1e2b7"/></pattern></defs><rect width="605" height="530" fill="url(#sea)"/>
+<path class="land" d="M987.0,600.6L987.4,669.0L987.7,737.5L969.0,720.2L947.7,716.0L942.5,722.0L915.9,722.6L924.8,705.6L938.0,699.7L932.6,676.9L922.5,659.3L881.8,641.5L864.5,639.7L832.9,620.3L826.7,630.5L818.7,632.4L813.9,624.7L813.8,615.5L797.8,605.2L820.4,597.7L835.4,598.1L833.6,592.5L802.9,592.5L794.6,580.0L775.8,576.1L766.9,565.7L795.2,560.6L806.0,553.8L839.7,562.4L843.0,570.2L848.9,604.2L870.6,616.7L888.2,594.4L912.3,581.8L930.9,581.8L948.9,589.1L964.5,596.6L987.0,600.6Z"/>
+<path class="land" d="M650.3,732.7L652.5,736.9L652.9,743.3L639.2,758.9L621.2,763.6L618.7,761.0L620.6,753.9L629.6,741.1L650.3,732.7Z"/>
+<path class="land" d="M501.5,459.1L489.6,478.1L505.0,498.0L501.4,507.6L524.9,527.1L500.0,529.5L493.0,543.8L494.0,562.9L473.8,577.2L473.2,598.2L465.1,630.3L462.0,622.8L438.2,632.2L429.8,619.4L414.9,618.2L404.4,611.5L379.4,619.0L371.8,608.9L358.0,610.0L340.7,607.6L337.5,579.5L327.0,573.6L316.9,555.6L314.0,537.3L316.5,517.8L328.9,503.9L332.4,517.9L346.8,529.8L360.3,525.5L373.7,527.0L386.0,516.4L396.1,514.5L415.9,520.4L433.0,516.0L443.8,486.7L451.9,479.4L459.2,455.6L483.3,455.6L501.5,459.1Z"/>
+<path class="land" d="M742.8,604.8L765.9,611.0L773.5,627.0L755.8,618.4L738.3,616.6L726.4,618.0L711.9,617.3L716.9,605.7L742.8,604.8Z"/>
+<path class="land" d="M690.4,625.6L675.9,621.8L671.8,612.7L693.0,611.7L698.2,618.6L690.4,625.6Z"/>
+<path class="land" d="M712.6,500.3L714.1,511.8L726.5,513.6L728.5,522.2L727.4,540.6L716.5,538.5L713.3,551.3L722.0,562.4L716.1,564.9L707.6,551.6L701.4,524.8L705.6,508.0L712.6,500.3Z"/>
+<path class="land" d="M607.5,527.6L631.6,526.7L652.4,511.5L656.1,516.2L639.2,537.0L623.4,541.1L603.2,536.9L568.2,538.0L549.8,541.0L546.9,556.9L565.7,575.6L577.0,566.1L616.2,558.9L614.4,568.6L605.3,565.5L596.2,577.9L577.7,586.0L597.5,612.9L593.7,620.1L612.6,644.4L612.4,658.2L601.2,664.3L593.0,656.9L603.1,639.7L582.5,647.9L577.3,642.1L580.0,634.0L564.9,621.6L566.4,601.2L552.4,607.6L554.2,632.0L555.0,662.1L541.7,665.1L532.7,659.0L538.7,639.6L535.5,619.4L526.6,619.2L520.1,604.8L528.8,591.1L531.8,574.4L542.3,542.8L546.7,534.1L564.6,518.5L581.0,524.7L607.5,527.6Z"/>
+<path class="land" d="M552.2,761.4L524.3,746.7L543.9,742.6L554.9,749.0L562.3,755.4L561.0,761.0L552.2,761.4Z"/>
+<path class="land" d="M574.2,725.3L588.2,723.7L607.0,716.0L603.9,727.6L572.3,733.6L544.4,731.0L544.3,723.3L561.0,719.0L574.2,725.3Z"/>
+<path class="land" d="M509.5,721.6L522.4,719.9L527.7,728.8L503.4,733.0L488.8,735.9L477.5,735.7L484.8,723.6L496.3,723.4L501.9,716.0L509.5,721.6Z"/>
+<path class="land" d="M304.2,680.9L307.1,688.3L347.3,690.4L352.0,681.8L390.9,691.9L398.6,705.5L430.1,709.3L455.8,721.8L431.9,729.8L408.8,721.3L389.8,721.9L368.0,720.3L348.3,716.6L324.0,708.6L308.6,706.5L299.8,709.1L261.5,700.5L257.9,691.4L238.7,689.9L253.1,669.8L278.6,671.1L295.5,679.3L304.2,680.9Z"/>
+<path class="land" d="M217.8,568.8L221.3,583.4L228.6,595.1L244.1,597.0L254.3,610.3L249.0,636.4L248.2,668.9L224.9,669.3L207.2,651.8L180.3,634.6L171.3,621.9L155.4,604.8L145.0,589.1L129.0,559.7L110.5,542.2L104.4,524.1L96.6,507.7L77.7,494.5L66.7,476.5L50.9,464.8L29.0,441.6L27.2,430.9L40.7,431.8L73.2,435.8L91.8,456.4L108.0,470.6L119.6,479.3L139.5,501.9L160.8,502.2L178.5,516.6L190.6,534.2L206.6,543.8L198.2,561.0L210.2,568.2L217.8,568.8Z"/>
+<path class="land" d="M650.3,732.7L652.8,727.8L670.9,723.1L685.5,722.4L692.1,719.7L700.1,722.3L692.3,728.0L670.4,737.2L652.9,743.3L652.5,736.9L650.3,732.7Z"/>
+<path class="land" d="M180.3,290.1L175.3,264.7L188.8,247.3L215.9,243.2L235.6,246.3L252.9,254.5L262.4,240.0L281.0,247.7L285.9,261.8L283.3,286.9L248.0,303.1L257.2,315.8L235.2,317.3L217.0,325.8L199.4,322.7L190.9,311.8L180.3,290.1Z"/>
+<path class="land" d="M235.6,246.3L215.9,243.2L188.8,247.3L175.3,264.7L180.3,290.1L161.4,280.4L143.5,280.8L146.5,264.3L128.1,264.5L126.4,287.6L115.1,318.2L108.2,336.8L109.7,352.0L123.4,352.6L131.9,371.8L135.6,390.0L147.4,402.0L160.1,404.4L171.0,415.3L164.1,424.0L150.2,426.5L148.6,415.7L131.5,406.5L127.8,410.2L119.5,402.2L115.9,391.8L104.8,379.9L94.6,370.0L91.1,382.3L87.2,370.6L89.4,357.5L95.6,337.4L105.8,315.8L117.3,296.3L109.1,277.1L109.5,267.3L107.1,255.6L93.0,238.9L88.0,228.4L95.3,224.5L103.0,206.3L94.4,192.4L81.0,177.1L70.9,158.6L79.8,154.8L89.3,132.1L104.2,131.2L116.4,122.1L128.4,117.2L137.5,123.7L138.7,136.3L152.9,137.3L147.8,159.4L148.3,178.2L170.4,165.7L176.7,169.4L189.0,168.8L193.2,161.5L209.1,162.9L225.1,180.0L226.4,200.7L243.4,219.0L242.4,236.8L235.6,246.3Z"/>
+<path class="land" d="M281.0,247.7L262.4,240.0L252.9,254.5L235.6,246.3L242.4,236.8L243.4,219.0L226.4,200.7L225.1,180.0L209.1,162.9L193.2,161.5L189.0,168.8L176.7,169.4L170.4,165.7L148.3,178.2L147.8,159.4L152.9,137.3L138.7,136.3L137.5,123.7L128.4,117.2L132.9,109.5L150.8,95.8L152.7,100.8L163.9,101.3L160.7,77.3L171.6,74.2L183.9,90.8L193.3,109.9L219.1,110.1L227.3,128.4L213.9,133.9L207.8,141.4L233.0,154.0L250.4,178.8L263.7,197.3L279.6,211.9L284.9,226.8L281.0,247.7Z"/>
+<path class="land" d="M128.4,117.2L116.4,122.1L104.2,131.2L89.3,132.1L79.8,154.8L70.9,158.6L81.0,177.1L94.4,192.4L103.0,206.3L95.3,224.5L88.0,228.4L93.0,238.9L107.1,255.6L109.5,267.3L109.1,277.1L117.3,296.3L105.8,315.8L95.6,337.4L93.6,321.8L100.1,305.7L93.0,293.3L94.7,270.4L86.2,259.6L79.3,234.4L75.5,207.9L66.5,190.5L52.6,201.0L28.8,216.0L17.0,214.1L4.0,209.2L11.2,183.2L6.8,163.5L-9.6,139.3L-7.1,131.7L-19.4,129.0L-34.3,111.9L-35.6,95.0L-28.3,98.2L-27.9,83.1L-17.5,78.2L-19.7,69.2L-15.0,62.1L-14.2,40.4L2.2,45.1L11.6,27.8L12.7,17.6L24.3,-0.0L23.6,-12.0L50.8,-26.6L65.8,-22.8L64.1,-35.7L71.5,-39.5L69.9,-47.5L82.2,-49.1L89.2,-36.7L98.3,-31.7L99.0,-15.6L98.1,1.7L78.2,19.2L75.7,44.2L97.9,40.7L102.9,60.0L116.2,64.1L110.1,81.5L125.7,89.4L134.7,93.3L150.2,87.2L150.8,95.8L132.9,109.5L128.4,117.2Z"/>
+<path class="vn" d="M217.0,325.8L235.2,317.3L257.2,315.8L248.0,303.1L283.3,286.9L285.9,261.8L281.0,247.7L284.9,226.8L279.6,211.9L263.7,197.3L250.4,178.8L233.0,154.0L207.8,141.4L213.9,133.9L227.3,128.4L219.1,110.1L193.3,109.9L183.9,90.8L171.6,74.2L182.8,69.1L199.6,69.2L220.0,66.8L237.9,55.6L248.0,63.5L267.2,67.3L263.9,79.4L273.9,88.0L295.1,93.4L267.0,111.4L249.5,131.2L244.9,145.8L261.0,167.9L280.6,195.4L299.7,208.3L312.4,225.2L322.0,264.1L319.2,301.0L301.7,314.8L277.6,328.3L260.5,345.9L234.3,365.4L226.7,351.9L232.6,337.7L217.0,325.8Z"/>
+<path class="land" d="M69.9,-47.5L71.5,-39.5L64.1,-35.7L65.8,-22.8L50.8,-26.6L23.6,-12.0L24.3,-0.0L12.7,17.6L11.6,27.8L2.2,45.1L-14.2,40.4L-15.0,62.1L-19.7,69.2L-17.5,78.2L-27.9,83.1L-38.9,49.8L-44.7,49.9L-48.2,63.3L-59.7,52.4L-53.2,40.5L-43.8,39.3L-34.1,21.5L-46.2,17.9L-65.7,18.2L-85.7,15.3L-87.5,0.7L-97.5,-0.3L-114.2,-9.4L-121.6,4.9L-106.4,16.0L-119.6,23.8L-124.2,31.5L-111.3,37.1L-114.9,49.7L-107.6,65.5L-104.3,82.8L-107.3,90.5L-121.6,90.2L-147.5,94.6L-146.3,110.4L-157.5,122.8L-187.7,136.9L-211.2,161.7L-227.0,174.9L-248.0,188.7L-248.0,198.3L-258.5,203.5L-277.4,211.0L-287.2,212.1L-293.5,228.1L-289.1,255.4L-288.0,272.9L-296.9,292.8L-297.0,328.5L-307.8,329.5L-317.4,345.5L-311.0,352.5L-330.2,358.4L-337.2,372.7L-345.7,378.7L-365.5,359.1L-375.3,329.7L-383.3,308.5L-390.7,298.6L-401.8,278.4L-407.0,252.2L-410.7,239.0L-429.8,210.2L-438.5,169.5L-444.8,142.6L-444.7,117.2L-448.8,97.5L-479.3,110.1L-494.1,107.6L-521.6,82.1L-511.5,74.5L-517.7,66.3L-542.3,48.5L-528.3,34.5L-482.1,34.5L-486.3,16.5L-498.1,5.8L-500.5,-10.3L-514.2,-19.8L-491.1,-41.8L-466.7,-40.2L-444.7,-62.2L-431.5,-83.5L-411.2,-104.6L-411.5,-119.5L-393.6,-131.7L-410.5,-142.1L-417.8,-156.3L-425.3,-174.7L-415.0,-183.7L-383.1,-178.6L-359.7,-181.7L-339.4,-199.4L-316.8,-174.8L-319.0,-157.6L-310.6,-146.9L-311.3,-136.2L-326.4,-139.0L-320.5,-115.8L-299.9,-102.5L-270.7,-87.9L-284.0,-78.3L-292.1,-58.7L-271.8,-50.7L-252.0,-40.4L-224.6,-28.7L-195.8,-25.9L-183.7,-15.3L-167.5,-13.3L-142.2,-8.4L-124.7,-8.7L-122.3,-17.0L-125.1,-30.4L-123.5,-39.4L-110.7,-43.8L-108.9,-27.3L-108.5,-23.1L-89.4,-15.1L-76.2,-18.4L-58.4,-17.0L-41.3,-17.6L-39.8,-30.5L-48.4,-37.2L-31.4,-39.8L-12.3,-55.5L11.9,-68.8L29.5,-63.7L44.5,-72.5L54.3,-59.5L47.2,-50.6L69.9,-47.5Z"/>
+<path class="land" d="M325.0,163.8L307.8,157.3L307.2,139.3L317.5,129.8L340.4,123.9L352.5,124.4L357.2,132.4L348.0,141.6L343.1,153.8L325.0,163.8Z"/>
+<path class="land" d="M-288.5,-343.3L-290.2,-355.3L-275.8,-360.8L-294.7,-397.3L-253.1,-405.7L-242.4,-410.3L-227.2,-447.9L-185.5,-441.0L-173.9,-450.5L-172.9,-471.6L-155.4,-473.5L-139.4,-487.5L-131.2,-489.2L-125.7,-474.6L-108.1,-463.5L-78.1,-455.6L-63.6,-438.7L-71.7,-414.1L-64.1,-405.0L-39.2,-401.4L-10.9,-398.5L14.5,-385.4L27.4,-383.1L37.0,-363.7L49.3,-351.2L72.5,-351.7L115.8,-347.0L143.8,-349.9L164.5,-346.8L195.6,-334.1L221.0,-334.1L230.3,-327.5L254.7,-338.8L288.6,-346.1L320.1,-346.9L344.7,-354.3L359.7,-365.5L374.4,-372.6L371.0,-379.5L364.3,-387.6L375.3,-401.1L387.2,-399.2L408.7,-395.0L429.7,-406.1L461.7,-414.3L477.1,-428.2L491.9,-434.1L522.4,-436.9L538.9,-434.5L541.2,-442.0L522.2,-456.7L505.3,-463.4L489.2,-455.7L468.5,-458.9L456.6,-456.3L451.2,-464.8L466.0,-485.8L476.3,-501.7L501.5,-493.7L531.1,-507.0L530.9,-516.2L549.8,-538.5L561.5,-545.2L561.2,-556.8L549.7,-561.8L567.1,-572.3L593.2,-576.1L621.0,-576.6L652.4,-570.4L670.9,-562.6L683.9,-541.5L691.7,-532.4L699.0,-519.5L706.8,-499.0L743.4,-492.3L768.2,-477.3L776.7,-457.6L808.6,-457.6L826.8,-465.9L861.6,-472.0L850.5,-453.1L842.4,-445.5L835.2,-422.5L821.0,-402.0L795.6,-405.7L777.5,-398.3L783.1,-380.3L780.0,-355.5L769.3,-355.0L769.4,-344.3L755.9,-356.7L747.5,-344.9L715.1,-335.9L718.4,-324.8L700.2,-325.6L690.3,-332.1L675.8,-317.3L652.7,-306.0L635.6,-292.5L606.2,-286.4L590.8,-276.6L568.1,-270.8L579.3,-280.6L574.9,-288.8L591.5,-302.9L580.4,-313.9L562.1,-306.5L538.4,-291.9L525.5,-278.3L504.9,-277.3L494.2,-267.5L505.3,-253.3L522.4,-249.8L523.1,-240.4L539.8,-234.3L563.3,-249.3L581.9,-241.1L595.5,-240.5L598.9,-229.5L569.2,-223.7L559.4,-212.3L539.0,-201.8L528.2,-187.1L550.8,-175.6L559.0,-154.9L571.8,-135.7L586.1,-119.5L585.7,-103.9L572.5,-98.2L577.6,-87.0L589.9,-80.5L586.7,-63.4L581.4,-46.7L569.6,-44.8L554.3,-22.1L537.3,5.4L517.8,30.5L488.9,49.9L459.7,67.6L436.0,70.0L423.2,79.3L415.9,72.5L404.1,82.9L374.7,93.4L352.5,96.7L345.3,118.8L333.7,120.1L328.2,104.8L333.2,96.7L305.0,90.0L295.1,93.4L273.9,88.0L263.9,79.4L267.2,67.3L248.0,63.5L237.9,55.6L220.0,66.8L199.6,69.2L182.8,69.1L171.6,74.2L160.7,77.3L163.9,101.3L152.7,100.8L150.8,95.8L150.2,87.2L134.7,93.3L125.7,89.4L110.1,81.5L116.2,64.1L102.9,60.0L97.9,40.7L75.7,44.2L78.2,19.2L98.1,1.7L99.0,-15.6L98.3,-31.7L89.2,-36.7L82.2,-49.1L69.9,-47.5L47.2,-50.6L54.3,-59.5L44.5,-72.5L29.5,-63.7L11.9,-68.8L-12.3,-55.5L-31.4,-39.8L-48.4,-37.2L-57.6,-42.9L-68.7,-43.4L-83.7,-48.2L-95.0,-42.9L-108.9,-27.3L-110.7,-43.8L-123.5,-39.4L-148.0,-41.5L-171.7,-46.3L-188.8,-55.5L-205.1,-59.6L-212.1,-69.7L-223.9,-72.7L-245.1,-86.4L-262.0,-92.9L-270.7,-87.9L-299.9,-102.5L-320.5,-115.8L-326.4,-139.0L-311.3,-136.2L-310.6,-146.9L-319.0,-157.6L-316.8,-174.8L-339.4,-199.4L-374.0,-207.9L-380.2,-224.0L-395.7,-233.8L-399.4,-239.8L-402.6,-251.8L-401.8,-260.0L-414.6,-264.7L-421.5,-262.6L-426.8,-282.1L-420.8,-286.9L-423.7,-291.8L-403.7,-301.7L-389.2,-305.8L-366.9,-303.0L-359.0,-316.4L-332.1,-318.9L-324.6,-327.2L-291.5,-338.6L-288.5,-343.3Z"/>
+<path class="land" d="M583.3,33.7L570.7,67.4L561.7,84.6L550.6,66.9L548.2,51.3L560.6,30.7L577.4,14.8L587.0,21.1L583.3,33.7Z"/>
+<path class="land" d="M563.5,279.2L552.8,263.2L570.8,264.0L578.1,271.5L572.5,289.7L563.5,279.2Z"/>
+<path class="land" d="M600.3,336.4L605.6,330.5L607.9,317.5L619.5,316.2L616.1,330.4L631.6,310.1L629.6,330.1L622.1,337.0L615.5,350.3L608.9,356.5L596.0,342.0L600.3,336.4Z"/>
+<path class="land" d="M679.9,369.3L682.0,383.2L683.3,395.0L676.1,414.2L668.5,392.8L658.6,403.5L665.3,419.0L659.3,428.8L634.6,416.6L628.7,401.4L635.1,391.4L621.8,381.5L615.2,390.2L605.3,389.4L589.8,401.1L586.3,395.0L594.6,377.3L607.8,371.4L619.2,363.4L626.7,373.0L642.6,367.2L646.1,357.8L660.9,357.3L659.7,341.0L676.7,351.0L678.4,361.6L679.9,369.3Z"/>
+<path class="land" d="M514.6,350.4L486.7,370.3L497.0,355.6L512.1,342.6L524.7,328.1L535.7,307.2L539.5,324.4L525.6,335.9L514.6,350.4Z"/>
+<path class="land" d="M595.1,163.3L591.7,172.0L598.8,187.0L593.3,204.5L580.9,211.4L577.6,228.4L582.3,245.1L593.4,247.4L602.7,244.9L629.0,256.6L627.0,268.0L633.8,273.1L631.6,282.7L615.3,272.4L607.5,261.4L602.1,269.1L588.7,256.5L569.7,259.6L559.2,255.0L560.3,246.3L566.8,241.0L560.6,236.1L557.8,243.7L547.5,231.6L544.3,222.5L543.6,202.4L552.0,209.3L554.2,176.4L561.0,157.4L573.7,157.4L586.7,163.4L593.2,157.9L595.1,163.3Z"/>
+<path class="land" d="M588.8,306.3L585.6,296.3L598.2,302.8L611.5,302.7L611.1,311.5L601.4,320.4L588.1,326.7L587.3,317.0L588.8,306.3Z"/>
+<path class="land" d="M661.6,290.6L667.5,314.0L651.2,308.5L651.7,315.5L656.8,328.5L646.8,333.2L646.0,318.4L639.6,317.3L636.4,304.6L648.7,306.3L648.4,298.3L635.6,282.3L655.8,282.7L661.6,290.6Z"/>
+<path class="land" d="M127.8,410.2L131.5,406.5L148.6,415.7L150.2,426.5L164.1,424.0L171.0,415.3L175.8,417.3L188.2,430.0L197.0,444.0L198.2,458.2L196.0,467.7L198.0,475.0L199.6,487.4L206.9,493.2L215.2,511.7L214.8,518.8L199.9,520.2L180.0,504.7L155.2,488.0L152.7,477.3L140.6,463.3L137.7,445.9L130.1,434.4L132.4,419.1L127.8,410.2Z"/>
+<path class="land" d="M501.5,459.1L483.3,455.6L459.2,455.6L451.9,479.4L443.8,486.7L433.0,516.0L415.9,520.4L396.1,514.5L386.0,516.4L373.7,527.0L360.3,525.5L346.8,529.8L332.4,517.9L328.9,503.9L344.3,511.1L360.5,507.1L364.8,489.4L373.7,485.4L398.9,480.8L414.0,464.2L424.3,451.0L433.9,461.8L438.3,454.7L448.3,455.4L449.5,441.9L450.5,431.6L466.6,417.0L477.2,400.6L485.7,400.5L496.5,411.1L497.5,420.3L511.3,426.1L528.8,432.4L527.3,440.7L513.2,441.7L517.0,452.0L501.5,459.1Z"/>
+<path class="land" d="M450.5,431.6L449.5,441.9L448.3,455.4L438.3,454.7L433.9,461.8L424.3,451.0L432.6,443.1L450.5,431.6Z"/>
+<g fill="none" stroke="#ffb187"><circle cx="300" cy="213" r="39" opacity=".38" stroke-dasharray="3 5"/><circle cx="300" cy="213" r="26" opacity=".7"/><circle cx="300" cy="213" r="12"/><circle cx="300" cy="213" r="4" fill="#ffd4ac"/><path d="M312 205l34-34h58"/></g><rect x="343" y="148" width="104" height="26" rx="3" fill="#f4b48b"/><text x="352" y="166" style="stroke:none;fill:#223831;font-weight:bold">越南 / VNM</text>
+<text x="90" y="219">THAILAND</text><text x="186" y="155">LAOS</text><text x="166" y="289">CAMBODIA</text><text x="463" y="293">PHILIPPINES</text><text x="92" y="462">MALAYSIA</text><text x="339" y="345" style="fill:#8ea9ab;font-style:italic">South China Sea</text></svg><div class="atlas-top"><span class="mapid">SEA / REGIONAL ATLAS</span><span class="compass">N<i></i></span></div><figcaption class="atlas-bottom"><small>案例区域 · 越南</small><small>底图 Natural Earth</small></figcaption></figure></section>
+<section id="overview" class="overview"><div class="sectionhead"><div><div class="eyebrow"><i class="dash"></i>Project overview</div><h2>贸易风险是怎样被确认的？</h2></div><p>TradeScope SEA 是面向东南亚跨境贸易的子网设计。它要回答的是：什么发生了，谁可能受到影响，证据能支持多远？</p></div>
+<div class="overviewgrid"><article><h3>分散的地方消息</h3><p>海关文件、气象通报和地方报道使用不同语言，更新节奏也不同。一条消息即使属实，也需要额外材料才能判断哪些货物会受影响。</p></article><article><h3>持续协作的研究网络</h3><p>矿工可以主动发现线索，也可以认领覆盖缺口。验证者独立回查原件，逐段核对时间、地点与适用条件。独立补证、纠错和解除风险都可以形成贡献。</p></article><article><h3>可追溯的地图数据包</h3><p>每份数据包把事件、受影响实体、传导路径、反证和版本记录放在一起。多份数据包通过共同的港口、商品和制度关系，逐步连成区域图谱。</p></article></div></section>
+<section id="case" class="case"><div class="sectionhead"><div><div class="eyebrow"><i class="dash"></i>Case study</div><h2>从一场洪水，追到一票货。</h2></div><p>这是一个模拟案例。选择传导链上的环节，查看每份材料能支持哪一步判断。</p></div>
+<div class="casebox"><div class="casebar"><strong>越南 · 园区至甲港出口线路</strong><span>VN-FLOOD / DEMO</span></div><div class="casegrid"><div class="steps" role="group" aria-label="选择风险传导环节">
+<button class="step" aria-pressed="true" data-step="0"><b>1</b>洪水发生</button><button class="step" aria-pressed="false" data-step="1"><b>2</b>道路封闭</button><button class="step" aria-pressed="false" data-step="2"><b>3</b>到港路线受限</button><button class="step" aria-pressed="false" data-step="3"><b>4</b>订单交付</button></div><article class="evidence" aria-live="polite" aria-atomic="true"><span id="status" class="status">案例内已确认</span><h3 id="claim">洪水发生在园区所在地区</h3><p id="explain">矿工先记录积水的位置与观测时段，再把地方通报与独立观测对齐。</p><dl class="facts"><div><dt>模拟材料</dt><dd id="source">地方灾情通报、同一时段的现场观测</dd></div><div><dt>适用范围</dt><dd id="scope">通报划定的受淹片区及观测时段。</dd></div><div><dt>证据缺口</dt><dd id="gap">积水范围还不能说明园区出口道路是否封闭。</dd></div></dl><div class="stepcontrols"><span id="stepcount">环节 1 / 4</span><button id="prev" disabled>上一步</button><button id="next">下一步</button></div></article></div></div></section>
+<section id="network" class="network"><div class="sectionhead"><div><div class="eyebrow"><i class="dash"></i>Network design</div><h2>一条记录，由多人持续补全。</h2></div><p>这套 Bittensor 子网设计允许参与者主动提交事件。来源覆盖不足、证据冲突或道路恢复，都能触发下一轮任务。</p></div><div class="networkgrid">
+<article><span class="micro">Miners</span><h3>发现与补证</h3><p>矿工可先提交地方洪水线索，其他矿工再补上封路通告和园区线路图。早期线索进入待核验池，保留首报时间与归属。</p></article>
+<article><span class="micro">Validators</span><h3>逐段独立核验</h3><p>验证者回查原件、核对路段与时段，并记录每段关系的反证。多家媒体转载同一份通告，只算一个原始来源。</p></article>
+<article><span class="micro">Map packet</span><h3>更新数据包与权重</h3><p>核验通过的新增关系写入数据包。道路重开时，矿工可提交解除记录。验证者按各自的有效增量计分，再汇总为 UID 权重。</p></article></div><div class="more"><details><summary>一个风险地图数据包里有什么？</summary><p>五层记录把地理、制度、事件、传导路径与贸易影响连在一起。本例的地理层标记园区、道路和甲港，制度层保留适用的交通管制，事件层记录洪水。传导层把被封路段连到出口路线，影响层注明条件性延迟。每个版本保留来源、时间、反证与未决问题。</p></details><details><summary>当验证者意见不一致时怎么办？</summary><p>验证者先独立记录证据与评分，再进行交叉复核。若有人据封路通告判定甲港停运，复核者可指出通告的适用范围，要求补交港口运行记录。争议留在待核验池，新证据到达后更新版本。</p></details></div></section>
+<section id="review" class="review"><div class="sectionhead"><div><div class="eyebrow"><i class="dash"></i>Validator review</div><h2>比较矿工提交</h2></div><p>六位矿工回答同一道题：越南洪水是否影响园区通过甲港出口？点击任一行，查看验证者按三项标准给分的理由。</p></div>
+<div class="chartglass"><div class="chartbar"><h3>六份模拟提交的评分</h3><div class="filters" role="group" aria-label="按准入状态筛选"><button data-filter="all" aria-pressed="true">全部 6</button><button data-filter="1" aria-pressed="false">通过 3</button><button data-filter="0" aria-pressed="false">未通过 3</button></div></div>
+<div class="charthead" aria-hidden="true"><span>矿工 / 提交</span><span>证据 <small>35 分</small></span><span>传导 <small>45 分</small></span><span>效用 <small>20 分</small></span><span>最终</span></div>
+<div role="group" aria-label="矿工评分对比图"><button class="minerrow" data-miner="0" data-gate="0" aria-controls="decision" aria-pressed="false" aria-label="矿工 A，仅报告洪水，证据 30，传导 0，效用 5，准入未通过，最终 0 分"><span class="who"><b>A</b><span>仅报告洪水</span></span><span class="dim dim0"><span>30<small> / 35</small></span><i><em style="width:85.71%"></em></i></span><span class="dim dim1"><span>0<small> / 45</small></span><i><em style="width:0.00%"></em></i></span><span class="dim dim2"><span>5<small> / 20</small></span><i><em style="width:25.00%"></em></i></span><span class="total">0<small class="gate0">未通过</small></span></button><button class="minerrow" data-miner="1" data-gate="1" aria-controls="decision" aria-pressed="false" aria-label="矿工 B，确认园区附近封路，证据 30，传导 22，效用 12，准入通过，最终 64 分"><span class="who"><b>B</b><span>确认园区附近封路</span></span><span class="dim dim0"><span>30<small> / 35</small></span><i><em style="width:85.71%"></em></i></span><span class="dim dim1"><span>22<small> / 45</small></span><i><em style="width:48.89%"></em></i></span><span class="dim dim2"><span>12<small> / 20</small></span><i><em style="width:60.00%"></em></i></span><span class="total">64<small class="gate1">通过</small></span></button><button class="minerrow" data-miner="2" data-gate="1" aria-controls="decision" aria-pressed="true" aria-label="矿工 C，定位到港线路，证据 32，传导 35，效用 15，准入通过，最终 82 分"><span class="who"><b>C</b><span>定位到港线路</span></span><span class="dim dim0"><span>32<small> / 35</small></span><i><em style="width:91.43%"></em></i></span><span class="dim dim1"><span>35<small> / 45</small></span><i><em style="width:77.78%"></em></i></span><span class="dim dim2"><span>15<small> / 20</small></span><i><em style="width:75.00%"></em></i></span><span class="total">82<small class="gate1">通过</small></span></button><button class="minerrow" data-miner="3" data-gate="1" aria-controls="decision" aria-pressed="false" aria-label="矿工 D，补全替代路线与边界，证据 35，传导 43，效用 18，准入通过，最终 96 分"><span class="who"><b>D</b><span>补全替代路线与边界</span></span><span class="dim dim0"><span>35<small> / 35</small></span><i><em style="width:100.00%"></em></i></span><span class="dim dim1"><span>43<small> / 45</small></span><i><em style="width:95.56%"></em></i></span><span class="dim dim2"><span>18<small> / 20</small></span><i><em style="width:90.00%"></em></i></span><span class="total">96<small class="gate1">通过</small></span></button><button class="minerrow" data-miner="4" data-gate="0" aria-controls="decision" aria-pressed="false" aria-label="矿工 E，由封路推断停港，证据 15，传导 0，效用 4，准入未通过，最终 0 分"><span class="who"><b>E</b><span>由封路推断停港</span></span><span class="dim dim0"><span>15<small> / 35</small></span><i><em style="width:42.86%"></em></i></span><span class="dim dim1"><span>0<small> / 45</small></span><i><em style="width:0.00%"></em></i></span><span class="dim dim2"><span>4<small> / 20</small></span><i><em style="width:20.00%"></em></i></span><span class="total">0<small class="gate0">未通过</small></span></button><button class="minerrow" data-miner="5" data-gate="0" aria-controls="decision" aria-pressed="false" aria-label="矿工 F，伪造港口公告，证据 0，传导 0，效用 0，准入未通过，最终 0 分"><span class="who"><b>F</b><span>伪造港口公告</span></span><span class="dim dim0"><span>0<small> / 35</small></span><i><em style="width:0.00%"></em></i></span><span class="dim dim1"><span>0<small> / 45</small></span><i><em style="width:0.00%"></em></i></span><span class="dim dim2"><span>0<small> / 20</small></span><i><em style="width:0.00%"></em></i></span><span class="total">0<small class="gate0">未通过</small></span></button></div><p class="chartnote">各列横条表示该项得分占该项满分的比例。通过准入后，三项分数相加；未通过时，最终为 0 分。</p>
+<article id="decision" class="decision" tabindex="-1" aria-live="polite" aria-atomic="true"><div class="decisionhead"><div><span class="micro">Submission review</span><h3 id="dtitle"></h3></div><div class="decisiontotal"><strong id="score"></strong> / 100</div></div><p id="gateinfo"></p><div id="reasons" class="reasongrid"></div><button id="backchart" class="backchart">返回对比图</button></article></div>
+<div class="more rubric"><details><summary>查看完整评分标准与各子项分值</summary><div class="rubricgrid"><article><h3>证据有效性 · 35 分</h3><p>来源真实性 15 分<br>事实与原始证据一致性 15 分<br>证据独立性 5 分</p></article><article><h3>风险传导有效性 · 45 分</h3><p>受影响实体识别 10 分<br>传导关系证据支持 15 分<br>适用范围 10 分<br>不确定性及推断边界 10 分</p></article><article><h3>信息效用 · 20 分</h3><p>有效信息增量 10 分<br>信息即时性 5 分<br>新增验证或纠错价值 5 分</p></article></div><p>示例给出了各维度的合计分。完全重复、伪造证据或缺乏有效贸易关联的提交，准入系数为 0。</p></details></div></section>
+</main><footer class="foot wrap"><span>TradeScope SEA · 项目设计 / 小圆</span><a href="#main">回到顶部</a></footer>
+<script>
+const stages = [
+  ['案例内已确认','fact','洪水发生在园区所在地区','矿工先记录积水的位置与观测时段，再把地方通报与独立观测对齐。','地方灾情通报、同一时段的现场观测','通报划定的受淹片区及观测时段。','积水范围还不能说明园区出口道路是否封闭。'],
+  ['案例内已确认','fact','交通管制封闭了园区附近的一段道路','矿工补交管制通告。验证者比对路段起止点、管制原因及生效时间，确认洪水与该次封路的关系。','交通部门封路通告、标注起止点的道路图','通告列明的路段、车型与管制时段。','相邻道路及甲港码头的运行状态仍需单独核验。'],
+  ['条件性判断','conditional','原定路线经过封闭路段的车辆需要绕行或等待','验证者叠合园区至甲港的运输线路与封路范围。只有路线和发车时段都重合，货物才暴露于这次管制。','园区至甲港线路图、封路范围及有效时段','沿该线路、在管制期间发车的货物。','替代路线的耗时及余量决定实际影响，目前无法量化延迟。'],
+  ['待补证','unknown','能否按期交付，仍要回到具体订单','数据包保留潜在延迟，并生成后续核验任务。待实际到港和交付记录出现，再更新判断与版本。','现有材料仅覆盖洪水、封路和线路重合','须匹配具体运单、交付期限和实际运输时间。','缺少履约记录与港口停运公告。订单违约、甲港停运均无充分依据。']
+];
+const miners = [
+ [
+  "A",
+  "仅报告洪水",
+  false,
+  [
+   30,
+   0,
+   5
+  ],
+  [
+   "洪水报道支持事件发生。",
+   "提交中没有连接到园区、道路或港口的证据，传导项为零。",
+   "报道提供了事件线索，但缺少本次任务要求的贸易关联，最终不计分。"
+  ]
+ ],
+ [
+  "B",
+  "确认园区附近封路",
+  true,
+  [
+   30,
+   22,
+   12
+  ],
+  [
+   "提交确认了洪水和园区附近的道路中断。",
+   "道路与园区运输已有基础关联，但是否位于去甲港的指定线路上仍待核验。",
+   "新增了道路状态和受影响实体，缩小了后续调查范围。"
+  ]
+ ],
+ [
+  "C",
+  "定位到港线路",
+  true,
+  [
+   32,
+   35,
+   15
+  ],
+  [
+   "新增线路材料能与封路记录交叉核对。",
+   "把封闭路段定位到园区至甲港的路线，明确了哪些车辆可能受影响。",
+   "相较 B，新增了可复核的到港关系。三项分别增加 2、13、3 分，总分提高 18 分。"
+  ]
+ ],
+ [
+  "D",
+  "补全替代路线与边界",
+  true,
+  [
+   35,
+   43,
+   18
+  ],
+  [
+   "完整材料支持关键事实，证据维度在示例中获得满分。",
+   "逐段说明封路如何影响原定线路，并用替代路线限定受影响的货物范围。",
+   "补充可绕行条件，修正对影响范围的判断。相较 C，传导项增加 8 分。"
+  ]
+ ],
+ [
+  "E",
+  "由封路推断停港",
+  false,
+  [
+   15,
+   0,
+   4
+  ],
+  [
+   "封路材料只支持局部道路状态。",
+   "把局部中断扩大为甲港停运，缺少能证明港口状态的材料。",
+   "局部信息有少量价值，但提交的关键结论未通过关联核验，最终不计分。"
+  ]
+ ],
+ [
+  "F",
+  "伪造港口公告",
+  false,
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   "公告系伪造，来源真实性核查失败。",
+   "传导判断依赖该公告，关键关系没有有效依据。",
+   "提交未形成有效新增信息，三项均为零，并进入处罚复核流程。"
+  ]
+ ]
+];
+const get = id => document.getElementById(id);
+function activate(button, selector) {
+  document.querySelectorAll(selector).forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+}
+document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
+  activate(button,'[data-step]');
+  const index = Number(button.dataset.step);
+  get('stepcount').textContent = '环节 '+(index+1)+' / 4';
+  get('prev').disabled = index === 0;
+  get('next').disabled = index === stages.length - 1;
+  const [status,kind,claim,explain,source,scope,gap] = stages[Number(button.dataset.step)];
+  get('status').dataset.kind = kind;
+  Object.entries({status,claim,explain,source,scope,gap}).forEach(([id,value]) => get(id).textContent = value);
+}));
+const rows = Array.from(document.querySelectorAll('[data-miner]'));
+function selectMiner(button) {
+  activate(button,'[data-miner]');
+  const [name,title,passed,parts,reasons] = miners[Number(button.dataset.miner)];
+  const total = passed ? parts.reduce((sum,n) => sum+n,0) : 0;
+  get('dtitle').textContent = '矿工 '+name+' · '+title;
+  get('score').textContent = total;
+  get('gateinfo').textContent = (passed ? '通过准入' : '未通过准入')+'　'+(passed ? '1' : '0')+' × ('+parts.join(' + ')+') = '+total;
+  const labels = ['证据有效性','风险传导有效性','信息效用'];
+  get('reasons').replaceChildren(...reasons.map((reason,i) => {
+    const item = document.createElement('div');
+    const head = document.createElement('strong');
+    head.textContent = labels[i]+' · '+parts[i]+' 分';
+    const body = document.createElement('p');
+    body.textContent = reason;
+    item.append(head,body);
+    return item;
+  }));
+}
+rows.forEach(row => row.addEventListener('click', () => {
+  selectMiner(row);
+  if (matchMedia('(max-width:760px)').matches) {
+    get('decision').focus({preventScroll:true});
+    get('decision').scrollIntoView({block:'start'});
+  }
+}));
+get('backchart').addEventListener('click', () => {
+  const active = rows.find(row => row.getAttribute('aria-pressed')==='true');
+  active.focus({preventScroll:true});
+  active.scrollIntoView({block:'center'});
+});
+selectMiner(rows[2]);
+document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+  activate(button,'[data-filter]');
+  rows.forEach(row => row.hidden = button.dataset.filter !== 'all' && row.dataset.gate !== button.dataset.filter);
+  if (rows.find(row => row.getAttribute('aria-pressed')==='true').hidden) selectMiner(rows.find(row => !row.hidden));
+}));
+function moveStage(offset) {
+  const active = document.querySelector('[data-step][aria-pressed=true]');
+  const index = Number(active.dataset.step)+offset;
+  document.querySelector('[data-step="'+index+'"]')?.click();
+}
+get('prev').addEventListener('click',() => moveStage(-1));
+get('next').addEventListener('click',() => moveStage(1));
+const nav = [...document.querySelectorAll('.navlinks a[href^="#"]')];
+function syncNav() {
+  const section = nav.filter(link => document.querySelector(link.hash).getBoundingClientRect().top <= Math.max(140,innerHeight*.28)).at(-1);
+  nav.forEach(link => link === section ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+}
+addEventListener('scroll',syncNav,{passive:true});
+addEventListener('resize',syncNav);
+syncNav();
+</script></body></html>
